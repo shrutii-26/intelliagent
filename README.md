@@ -13,9 +13,9 @@ Query  → Retrieval Agent (Hybrid Search: FAISS + BM25 via RRF)
 ```
 
 ## Bonus Features Implemented
-- ✅ Evaluator Agent with self-correction loop (up to 2 retries)
-- ✅ Conversational Memory (multi-turn context passed to LLM)
-- ✅ Hybrid Search (FAISS vector + BM25 keyword, merged via RRF)
+-  Evaluator Agent with self-correction loop (up to 2 retries)
+-  Conversational Memory (multi-turn context passed to LLM)
+-  Hybrid Search (FAISS vector + BM25 keyword, merged via RRF)
 
 ## Setup
 
@@ -39,7 +39,7 @@ pip install -r requirements.txt
 
 ### 4. Set up your API key
 ```bash
-cp .env.example .env
+cp .env
 ```
 Open `.env` and add your Groq API key. Get a free key at https://console.groq.com
 
@@ -96,4 +96,4 @@ intelliagent/
 ```
 
 ## LLM Used
-Groq — `llama3-8b-8192` (free tier, fast)
+Groq — `llama-3.3-70b-versatile` (free tier, fast)
