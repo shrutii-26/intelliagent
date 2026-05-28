@@ -73,7 +73,7 @@ Open http://localhost:8501 in your browser.
 | Vector store | FAISS |
 | Keyword search | rank-bm25 |
 | Result merging | Reciprocal Rank Fusion (RRF) |
-| LLM | Groq (llama3-8b-8192) |
+| LLM | Groq (llama-3.3-70b-versatile) |
 | UI | Streamlit |
 
 ## Project Structure
