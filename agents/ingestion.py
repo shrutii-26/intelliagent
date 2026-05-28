@@ -1,4 +1,4 @@
-import pdfplumber
+import fitz  # PyMuPDF
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.vectorstores import FAISS
 from langchain_huggingface import HuggingFaceEmbeddings
@@ -18,15 +18,17 @@ def load_documents(uploaded_files) -> List[Dict[str, Any]]:
         filename = file.name
 
         if filename.endswith(".pdf"):
-            with pdfplumber.open(file) as pdf:
-                for page_num, page in enumerate(pdf.pages, start=1):
-                    text = page.extract_text()
-                    if text and text.strip():
-                        raw_docs.append({
-                            "text": text.strip(),
-                            "source": filename,
-                            "page": page_num,
-                        })
+            pdf_bytes = file.read()
+            doc = fitz.open(stream=pdf_bytes, filetype="pdf")
+            for page_num, page in enumerate(doc, start=1):
+                text = page.get_text("text")
+                if text and text.strip():
+                    raw_docs.append({
+                        "text": text.strip(),
+                        "source": filename,
+                        "page": page_num,
+                    })
+            doc.close()
 
         elif filename.endswith(".txt"):
             text = file.read().decode("utf-8")

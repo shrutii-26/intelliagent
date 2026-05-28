@@ -6,6 +6,6 @@ langgraph
 faiss-cpu
 sentence-transformers
 rank-bm25
-pdfplumber
+pymupdf
 streamlit
 python-dotenv
